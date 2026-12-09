@@ -1,0 +1,114 @@
+{
+  "rules": [
+    {
+      "id": "ENV-001",
+      "priority": 10,
+      "category": "ENV_ISSUE",
+      "match": {
+        "errorRegex": "ECONNREFUSED|ECONNRESET|ENOTFOUND|ERR_CONNECTION_REFUSED|ERR_NAME_NOT_RESOLVED|ERR_INTERNET_DISCONNECTED|net::ERR_",
+        "flags": "i"
+      },
+      "summary": "Target test environment is unreachable or experienced a network/DNS connection failure.",
+      "suggestedAction": "Verify target environment URL, ingress/VPN connectivity, and service health before re-running."
+    },
+    {
+      "id": "ENV-002",
+      "priority": 20,
+      "category": "ENV_ISSUE",
+      "match": {
+        "errorRegex": "HTTP\\s+(502|503|504)\\b|status\\s+code\\s+(502|503|504)\\b|Bad Gateway|Service Unavailable|Gateway Time-?out",
+        "flags": "i"
+      },
+      "summary": "Upstream gateway or backend service returned a 502/503/504 availability error.",
+      "suggestedAction": "Check deployment rollout status, reverse proxy logs, and backend container readiness in the environment."
+    },
+    {
+      "id": "ENV-003",
+      "priority": 30,
+      "category": "ENV_ISSUE",
+      "match": {
+        "errorRegex": "browserType\\.launch:|Target page, context or browser has been closed|Protocol error[^\\n]{0,200}Target closed",
+        "flags": "i"
+      },
+      "summary": "Playwright browser process crashed or closed unexpectedly during test execution.",
+      "suggestedAction": "Check CI runner memory/CPU headroom, /dev/shm allocation, and Playwright browser binary setup."
+    },
+    {
+      "id": "SCR-001",
+      "priority": 40,
+      "category": "SCRIPT_ISSUE",
+      "match": {
+        "errorRegex": "strict mode violation:[^\\n]{0,200}resolved to \\d+ elements",
+        "flags": "i"
+      },
+      "summary": "Playwright strict-mode locator matched multiple DOM elements instead of a unique target.",
+      "suggestedAction": "Narrow the selector using a unique data-testid, accessible role, or scoped .filter()/.first() locator."
+    },
+    {
+      "id": "SCR-002",
+      "priority": 50,
+      "category": "SCRIPT_ISSUE",
+      "match": {
+        "errorRegex": "(locator|page)\\.(click|fill|type|press|check|selectOption|hover|waitFor):\\s*Timeout \\d+ms exceeded|waiting for locator\\(",
+        "flags": "i"
+      },
+      "summary": "Test script timed out waiting for a DOM locator or element interaction.",
+      "suggestedAction": "Inspect the failure screenshot and trace to verify selector accuracy, visibility, or missing route waits."
+    },
+    {
+      "id": "SCR-003",
+      "priority": 60,
+      "category": "SCRIPT_ISSUE",
+      "match": {
+        "errorRegex": "(Test|Navigation) timeout of \\d+ms exceeded",
+        "flags": "i"
+      },
+      "summary": "Playwright test execution or page navigation exceeded the configured timeout threshold.",
+      "suggestedAction": "Check for slow setup hooks, missing explicit waits, or adjust test timeout only if the workflow requires it."
+    },
+    {
+      "id": "SCR-004",
+      "priority": 70,
+      "category": "SCRIPT_ISSUE",
+      "match": {
+        "errorRegex": "SyntaxError:|ReferenceError:|TypeError:[^\\n]{0,200}is not a function|Cannot read propert(y|ies) of (undefined|null)",
+        "flags": "i"
+      },
+      "summary": "Test script encountered a JavaScript/TypeScript runtime error in automation code.",
+      "suggestedAction": "Inspect the stack trace in test helpers or page objects and fix null-safety or invalid method calls."
+    },
+    {
+      "id": "APP-001",
+      "priority": 90,
+      "category": "APP_BUG",
+      "match": {
+        "errorRegex": "HTTP\\s+500\\b|status\\s+(code\\s+)?500\\b|Internal Server Error",
+        "flags": "i"
+      },
+      "summary": "Application backend returned an HTTP 500 Internal Server Error.",
+      "suggestedAction": "Extract the failing request URL and correlation ID from trace logs and raise a defect with server logs."
+    },
+    {
+      "id": "APP-002",
+      "priority": 100,
+      "category": "APP_BUG",
+      "match": {
+        "errorRegex": "expect\\([^)\\n]{1,200}\\)\\.(toBe|toEqual|toContain|toHaveText|toBeVisible|toHaveURL|toMatch)|Expected\\b[^\\n]{0,200}Received",
+        "flags": "i"
+      },
+      "summary": "Playwright assertion failed because actual application behavior or UI state differed from expected output.",
+      "suggestedAction": "Compare expected vs. received values and verify whether application logic or UI rendering regressed."
+    },
+    {
+      "id": "APP-003",
+      "priority": 110,
+      "category": "APP_BUG",
+      "match": {
+        "errorRegex": "Uncaught (exception|pageerror)|Application error:|Unhandled Runtime Error",
+        "flags": "i"
+      },
+      "summary": "Application threw an unhandled client-side exception during test execution.",
+      "suggestedAction": "Review browser console errors in the Playwright trace and assign the runtime exception to the app team."
+    }
+  ]
+}

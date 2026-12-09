@@ -1,0 +1,82 @@
+{
+  "config": {
+    "rootDir": "C:\\workspace\\e2e",
+    "projects": [
+      {
+        "name": "chromium"
+      }
+    ]
+  },
+  "suites": [
+    {
+      "title": "payments\\refund.spec.ts",
+      "file": "payments\\refund.spec.ts",
+      "suites": [
+        {
+          "title": "Refund API",
+          "file": "payments\\refund.spec.ts",
+          "specs": [
+            {
+              "title": "displays refund confirmation banner",
+              "file": "payments\\refund.spec.ts",
+              "tests": [
+                {
+                  "projectName": "chromium",
+                  "expectedStatus": "passed",
+                  "status": "unexpected",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "retry": 0,
+                      "status": "failed",
+                      "duration": 5100,
+                      "errors": [
+                        {
+                          "message": "\u001b[31mexpect(locator).toBeVisible() failed\u001b[39m",
+                          "stack": "Error: expect(locator).toBeVisible() failed\nExpected: visible\nReceived: hidden\n    at payments/refund.spec.ts:29:22"
+                        }
+                      ],
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/webp",
+                          "body": "UklGRh4AAABXRUJQVlA4"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "title": "skips legacy wire transfer flow",
+              "file": "payments\\refund.spec.ts",
+              "tests": [
+                {
+                  "projectName": "chromium",
+                  "expectedStatus": "skipped",
+                  "status": "skipped",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "retry": 0,
+                      "status": "skipped",
+                      "duration": 0
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "suites": []
+        }
+      ],
+      "specs": []
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T14:19:45.000Z",
+    "duration": 5100
+  }
+}

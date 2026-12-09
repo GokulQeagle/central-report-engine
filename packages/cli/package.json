@@ -1,0 +1,30 @@
+{
+  "name": "@org/central-report-cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CI-agnostic CLI commands (ingest, build, validate-rules, compact) for Central Report Engine.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "central-report": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "development": "./src/index.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@org/central-report-core": "0.1.0",
+    "@org/central-report-dashboard": "0.1.0",
+    "commander": "^12.1.0",
+    "tinyglobby": "^0.2.17"
+  }
+}

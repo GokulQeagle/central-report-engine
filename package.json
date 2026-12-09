@@ -1,0 +1,29 @@
+{
+  "name": "@org/central-report-engine",
+  "version": "0.1.0",
+  "description": "CI-agnostic Central Report Engine aggregating multi-project automated test results into a standalone single-file HTML dashboard.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
+  "bin": {
+    "central-report": "./packages/cli/dist/index.js"
+  },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "cli": "tsx --conditions=development packages/cli/src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

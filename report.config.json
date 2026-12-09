@@ -1,0 +1,43 @@
+{
+  "environments": {
+    "allowed": [
+      "DEV",
+      "QA",
+      "SIT",
+      "UAT",
+      "PPE",
+      "STAGE",
+      "PROD"
+    ],
+    "allowCustom": true
+  },
+  "retention": {
+    "maxRunsPerTeam": 30
+  },
+  "storage": {
+    "type": "git-json",
+    "gitJson": {
+      "branch": "report-history",
+      "historyDir": "history",
+      "remote": "origin",
+      "repoPath": ".",
+      "maxRetries": 3,
+      "baseBackoffMs": 500
+    },
+    "sqlite": {
+      "dbPath": ".central-report/history.db",
+      "busyTimeoutMs": 5000,
+      "walMode": true
+    }
+  },
+  "mediaMode": "hybrid",
+  "media": {
+    "maxScreenshotWidth": 1024,
+    "webpQuality": 75,
+    "maxHtmlBytes": 5242880
+  },
+  "rulesPath": "rules/classification.rules.json",
+  "security": {
+    "customRedactPatterns": []
+  }
+}

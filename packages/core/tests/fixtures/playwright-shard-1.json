@@ -1,0 +1,151 @@
+{
+  "config": {
+    "rootDir": "/workspace/e2e",
+    "projects": [
+      {
+        "name": "chromium"
+      }
+    ]
+  },
+  "suites": [
+    {
+      "title": "checkout/cart.spec.ts",
+      "file": "checkout/cart.spec.ts",
+      "suites": [
+        {
+          "title": "Checkout Flow",
+          "file": "checkout/cart.spec.ts",
+          "suites": [
+            {
+              "title": "Promo Coupons",
+              "file": "checkout/cart.spec.ts",
+              "specs": [
+                {
+                  "title": "applies valid discount coupon",
+                  "file": "checkout/cart.spec.ts",
+                  "tests": [
+                    {
+                      "projectName": "chromium",
+                      "expectedStatus": "passed",
+                      "status": "expected",
+                      "results": [
+                        {
+                          "workerIndex": 0,
+                          "retry": 0,
+                          "status": "passed",
+                          "duration": 1420
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "title": "recovers after transient inventory toast",
+                  "file": "checkout/cart.spec.ts",
+                  "tests": [
+                    {
+                      "projectName": "chromium",
+                      "expectedStatus": "passed",
+                      "status": "flaky",
+                      "results": [
+                        {
+                          "workerIndex": 1,
+                          "retry": 0,
+                          "status": "timedOut",
+                          "duration": 30005,
+                          "error": {
+                            "message": "\u001b[31mlocator.click: Timeout 30000ms exceeded.\u001b[39m",
+                            "stack": "Error: locator.click: Timeout 30000ms exceeded.\n    at checkout/cart.spec.ts:44:12"
+                          },
+                          "attachments": [
+                            {
+                              "name": "screenshot",
+                              "contentType": "image/png",
+                              "path": "test-results/cart-flaky-retry0/test-failed-1.png"
+                            }
+                          ]
+                        },
+                        {
+                          "workerIndex": 2,
+                          "retry": 1,
+                          "status": "passed",
+                          "duration": 1850
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ],
+              "suites": []
+            }
+          ],
+          "specs": [
+            {
+              "title": "submits order with expired card",
+              "file": "checkout/cart.spec.ts",
+              "tests": [
+                {
+                  "projectName": "chromium",
+                  "expectedStatus": "passed",
+                  "status": "unexpected",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "retry": 0,
+                      "status": "failed",
+                      "duration": 2100,
+                      "error": {
+                        "message": "Initial error attempt 0",
+                        "stack": "at checkout/cart.spec.ts:80:5"
+                      },
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "test-results/cart-attempt-0.png"
+                        }
+                      ]
+                    },
+                    {
+                      "workerIndex": 1,
+                      "retry": 1,
+                      "status": "failed",
+                      "duration": 2450,
+                      "error": {
+                        "message": "\u001b[31mError: HTTP 500 Internal Server Error\u001b[39m",
+                        "stack": "\u001b[2mat checkout/cart.spec.ts:82:9\u001b[22m"
+                      },
+                      "attachments": [
+                        {
+                          "name": "screenshot",
+                          "contentType": "image/png",
+                          "path": "test-results/cart-attempt-1-final.png"
+                        },
+                        {
+                          "name": "trace",
+                          "contentType": "application/zip",
+                          "path": "test-results/cart-attempt-1-trace.zip"
+                        },
+                        {
+                          "name": "video",
+                          "contentType": "video/webm",
+                          "path": "test-results/cart-attempt-1-video.webm"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "specs": []
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-08T14:20:00.000Z",
+    "duration": 37825
+  }
+}
